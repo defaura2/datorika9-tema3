@@ -20,7 +20,7 @@ img { max-width: 100%; height: auto; }
 </head>
 <body>
 <h1>Ēdiena meklētājs</h1>
-<p id="noteikumi">Atrodi sapuvušo Ēdienu ne vairāk kā 3 gājienos!</p>
+<p id="noteikumi">Atrodi sapuvušo Ēdienu ne vairāk kā 3 gājienos! 1. gājienā maksimālais punktu skaits 2 * 10 + 15 = 35, 2. gājienā 1 * 10 + 15 = 25, 3. gājienā 0 * 10 + 15 = 15. Ja sapuvušo ēdienu neatrodi, punkti = 0.</p></p>
 <div class="panelis">
   <label for="vards">Kuilis</label>
   <input id="vards" value="Meklētājs">
@@ -67,20 +67,20 @@ function izveleties(vieta) {
   const atlikusie = gajienuLimits - gajieni;
 
   // === 2. UZDEVUMS — PAPILDINI ŠEIT: pievieno izvēlēto vietu masīvam apmekletas ===
-
+  apmekletas.push(vieta);
   let zina = "";
 
   // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā: " + vieta + "!";
+    punkti = atlikusie * 10 + 15;
+    zina = "Uzvara! " + speletajs + " atrada sapuvušo Ēdienu vietā: " + vieta + "!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Spēle galā, " + speletajs + "! Gājieni, lai atrast sapuvušo Ēdienu, beigušies.";
     beigas = true;
   } else {
-    zina = "Šeit dārgumu nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šeit ēdiena nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
   }
 
   document.getElementById("atbilde").textContent = zina;
